@@ -6,10 +6,15 @@ import sys
 
 from sglang.srt.server_args import prepare_server_args
 from sglang.srt.utils import kill_process_tree
+from sglang.srt.utils.metadata import build_runtime_metadata, write_json_atomic
 
 
 def run_server(server_args):
     """Run the server based on server_args.grpc_mode and server_args.encoder_only."""
+    if server_args.write_runtime_metadata:
+        metadata = build_runtime_metadata(server_args)
+        write_json_atomic(server_args.write_runtime_metadata, metadata)
+
     if server_args.grpc_mode:
         from sglang.srt.entrypoints.grpc_server import serve_grpc
 

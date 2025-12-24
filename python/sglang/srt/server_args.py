@@ -357,6 +357,9 @@ class ServerArgs:
     enable_trace: bool = False
     otlp_traces_endpoint: str = "localhost:4317"
 
+    # Runtime metadata
+    write_runtime_metadata: Optional[str] = None
+
     # RequestMetricsExporter configuration
     export_metrics_to_file: bool = False
     export_metrics_to_file_dir: Optional[str] = None
@@ -3036,6 +3039,14 @@ class ServerArgs:
             type=str,
             default="localhost:4317",
             help="Config opentelemetry collector endpoint if --enable-trace is set. format: <ip>:<port>",
+        )
+
+        # Runtime metadata
+        parser.add_argument(
+            "--write-runtime-metadata",
+            type=str,
+            default=ServerArgs.write_runtime_metadata,
+            help="Write runtime metadata to a file.",
         )
 
         # RequestMetricsExporter configuration
